@@ -25,7 +25,7 @@ docker run --rm sonar-context-slam:noetic /ws/devel/lib/sonar_context_slam/sonar
 
 ## Conventions
 
-- Polar images are (range bins, beams) inside the libraries; Aracati's `polar_image.zip` is (beams, range): `layout="beam_range"`.
+- Polar images are (range bins, beams) inside the libraries; Aracati polar images (converted from the bag) are (beams, range): `layout="beam_range"`.
 - Beam 0 is on the sensor's right (y < 0); x forward, y left.
 - DISO publishes z-down poses: `flip_frame: true` flips the poses and the beams.
 - The ROS 1 and ROS 2 packages share the name `sonar_context_slam`: keep only one in a workspace.

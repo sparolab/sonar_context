@@ -8,7 +8,7 @@ Aracati 2017 split in two (robot A: first half, robot B: second half, keyframes 
 
 ```bash
 pip install sonar-context commerge
-python make_sessions.py --images <Aracati>/polar_image.zip --poses <Aracati>/pose_gt.txt --out runs/aracati
+python make_sessions.py --images <polar_images.zip> --poses <Aracati>/pose_gt.txt --out runs/aracati
 commerge runs/aracati/robot_a runs/aracati/robot_b --affinity runs/aracati/affinity.npy \
     --threshold 0.9 --min-area 50 --registration pairs --policy all --out runs/aracati/merged \
     --gt-a runs/aracati/robot_a/gt_poses.txt --gt-b runs/aracati/robot_b/gt_poses.txt

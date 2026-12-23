@@ -40,7 +40,7 @@ Underwater there is no GPS and little light; a forward-looking imaging sonar see
 
 ## :floppy_disk: Datasets
 
-The examples use **[Aracati 2017](https://github.com/matheusbg8/aracati2017)** (an ROV with a BlueView P900-130 in a marina): the bag (`/son`, `/pose_gt`, `/cmd_vel`) for the SLAM and the polar images (`polar_image.zip`, stored beams × range: `layout="beam_range"`) for the library. DISO's [Aracati2017_DISO](https://github.com/SenseRoboticsLab/Aracati2017_DISO) (a submodule) adds the dead-reckoning prior. Also: [HoloOcean](https://holoocean.readthedocs.io/) simulation ([Google Drive](https://drive.google.com/drive/folders/1tPEZzdvOCRTILfkeq2X0KLuOM3v53kQL?usp=sharing)); KRISO data is not public.
+The examples use **[Aracati 2017](https://github.com/matheusbg8/aracati2017)** (an ROV with a BlueView P900-130 in a marina): the bag (`/son`, `/pose_gt`, `/cmd_vel`) for the SLAM and polar images converted from it (stored beams × range: `layout="beam_range"`) for the library. DISO's [Aracati2017_DISO](https://github.com/SenseRoboticsLab/Aracati2017_DISO) (a submodule) adds the dead-reckoning prior. Also: [HoloOcean](https://holoocean.readthedocs.io/) simulation ([Google Drive](https://drive.google.com/drive/folders/1tPEZzdvOCRTILfkeq2X0KLuOM3v53kQL?usp=sharing)); KRISO data is not public.
 
 ______________________________________________________________________
 
@@ -106,7 +106,7 @@ loop = m.update(image)                                   # Loop(query, match, di
 ```
 
 ```bash
-sonar-context describe polar_image.zip --layout beam_range --out seq.npz      # descriptors of a sequence
+sonar-context describe <polar_images.zip> --layout beam_range --out seq.npz      # descriptors of a sequence
 sonar-context loops seq.npz --out loops.csv --poses poses.txt               # online loop detection
 sonar-context affinity a.npz b.npz --out affinity.npy                       # two sessions, for Commerge
 ```
