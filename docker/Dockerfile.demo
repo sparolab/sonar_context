@@ -1,0 +1,32 @@
+# Sonar Context demo: checks the ICRA 2023 method on the authors' HoloOcean sample (CPU only, no ROS).
+#
+#   docker build -f docker/Dockerfile.demo -t sonar-context:demo .
+#   docker run --rm sonar-context:demo                      # downloads the sample (about 60 MB) at each run
+#
+# To download the sample only once:
+#   python3 docker/fetch_holoocean.py <data>                # needs the "requests" package
+#   docker run --rm -v <data>:/data:ro sonar-context:demo
+#
+# Two versions of the code are used: the ICRA 2023 code (tag v1.0.0, downloaded during the build) and
+# this repository (the version 2 Python package and C++ library, with their own tests).
+FROM python:3.10-slim-bookworm
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends g++ make cmake libeigen3-dev curl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+# ICRA 2023 code and the versions of its requirements.txt
+RUN mkdir -p /opt/v1 \
+ && curl -fsSL https://github.com/sparolab/sonar_context/archive/refs/tags/v1.0.0.tar.gz \
+    | tar -xz --strip-components=1 -C /opt/v1 \
+ && pip install --no-cache-dir -r /opt/v1/requirements.txt pytest==7.4.4 requests==2.31.0
+
+COPY . /opt/sonar_context
+WORKDIR /opt/sonar_context
+RUN cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release && cmake --build cpp/build -j3 \
+ && pip install --no-cache-dir .
+
+RUN useradd --create-home demo
+USER demo
+ENV MPLBACKEND=Agg PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+CMD ["bash", "docker/run_demo.sh"]
